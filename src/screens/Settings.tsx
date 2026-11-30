@@ -125,17 +125,18 @@ export function Settings({ onExit, onCalibrate }: Props) {
         <div className="form">
           <label className="check">
             <input type="checkbox" checked={s.unlockAll} onChange={(e) => updateSettings({ unlockAll: e.target.checked })} />
-            すべてのテーマ・キーを解放する
+            すべてのテーマ・キー・教科書の章を解放する
           </label>
           <button
             className="danger"
             onClick={() => {
-              if (!confirm('解放状況・統計・ハイスコアをすべて消去します。よろしいですか？')) return;
+              if (!confirm('解放状況・統計・ハイスコア・教科書の進み具合をすべて消去します。よろしいですか？')) return;
               markLocalReset();
               updateProgress((p) => {
                 p.units = {};
                 p.chordStats = {};
                 p.highScores = {};
+                p.lessons = {};
               });
             }}
           >

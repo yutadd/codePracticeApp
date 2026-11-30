@@ -6,6 +6,7 @@ import { Calibration } from './screens/Calibration';
 import { Flash } from './screens/Flash';
 import { Home, UnitMenu } from './screens/Home';
 import { JamEdit, JamList, JamPlay } from './screens/Jam';
+import { Lesson, Ruler, TextbookHome } from './screens/Textbook';
 import { Puzzle, PuzzleKind } from './screens/Puzzle';
 import { ScalePractice } from './screens/ScalePractice';
 import { Settings } from './screens/Settings';
@@ -20,6 +21,9 @@ type Screen =
   | { name: 'scale'; ref: UnitRef }
   | { name: 'settings' }
   | { name: 'stats' }
+  | { name: 'textbook' }
+  | { name: 'lesson'; id: string }
+  | { name: 'ruler' }
   | { name: 'jam' }
   | { name: 'jamEdit'; songId: string | null }
   | { name: 'jamPlay'; songId: string }
@@ -104,6 +108,8 @@ export function App() {
           onSettings={() => go({ name: 'settings' })}
           onStats={() => go({ name: 'stats' })}
           onJam={() => go({ name: 'jam' })}
+          onTextbook={() => go({ name: 'textbook' })}
+          onRuler={() => go({ name: 'ruler' })}
         />
       );
     case 'unit':
@@ -136,6 +142,26 @@ export function App() {
       );
     case 'stats':
       return <Stats onExit={() => back(HOME)} />;
+    case 'textbook':
+      return (
+        <TextbookHome
+          onBack={() => back(HOME)}
+          onOpen={(id) => go({ name: 'lesson', id })}
+          onRuler={() => go({ name: 'ruler' })}
+        />
+      );
+    case 'lesson':
+      return (
+        <Lesson
+          key={screen.id}
+          id={screen.id}
+          onBack={() => back({ name: 'textbook' })}
+          // 次の章は、戻るで一覧に戻れるよう今の章と置き換える
+          onNext={(id) => replace({ name: 'lesson', id })}
+        />
+      );
+    case 'ruler':
+      return <Ruler onBack={() => back(HOME)} />;
     case 'jam':
       return (
         <JamList
