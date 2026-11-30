@@ -39,9 +39,12 @@ Windows ではルートの `start.bat` `stop.bat` `reset-progress.bat` `clear-al
 | `server/progressDb.mjs` | SQLite（`data/progress.db`）の読み書きと `/api/progress`（Vite プラグイン） |
 | `scripts/` | 起動・終了・リセット・全クリのスクリプト |
 | `src/music/scale.ts` | ④スケール練習のお題と判定 |
+| `src/music/intervals.ts` | 音程（度数と、完全・長・短・増・減）の計算、音程のものさしの読み方 |
+| `src/lessons/` | ⓪教科書の章（説明・触る・小テストの問題の作り方）。第1部は `part1.ts` |
+| `src/components/TwoKeyExplorer.tsx` | 鍵盤を押して音名・半音・度数・音程を確かめる部品（教科書の「触る」と音程のものさし） |
 | `src/music/jam.ts` | ⑤フリー演奏のコード（ディグリー＋種類）、ヴォイシング、YouTube URL の解析 |
 | `src/components/YouTubePlayer.tsx` | YouTube の埋め込み（IFrame Player API） |
-| `src/screens/` | 各画面（ホーム、①フラッシュ、③パズル、④スケール練習、⑤フリー演奏、遅延補正、設定、記録） |
+| `src/screens/` | 各画面（ホーム、⓪教科書と音程のものさし、①フラッシュ、③パズル、④スケール練習、⑤フリー演奏、遅延補正、設定、記録） |
 
 ## 進捗の保存
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_JAM_SOUND, JamSong, mergeProgress, normalizeProgress } from './progress';
+import { DEFAULT_JAM_SOUND, JamSong, mergeProgress, normalizeProgress, recordLesson } from './progress';
 
 const song = (id: string, updatedAt: number, extra: Partial<JamSong> = {}): JamSong => ({
   id,
@@ -32,5 +32,22 @@ describe('曲のマージ', () => {
 
   it('古いデータ（songs なし）も読める', () => {
     expect(normalizeProgress({ units: {} }).songs).toEqual({});
+  });
+});
+
+describe('教科書の進み具合', () => {
+  it('マージでクリアと最高正解率を保つ', () => {
+    const a = normalizeProgress({ lessons: { '1-1': { plays: 2, best: 0.7, cleared: false } } });
+    const b = normalizeProgress({ lessons: { '1-1': { plays: 1, best: 0.9, cleared: true }, '1-2': { plays: 1, best: 0.5, cleared: false } } });
+    const m = mergeProgress(a, b);
+    expect(m.lessons['1-1']).toEqual({ plays: 2, best: 0.9, cleared: true });
+    expect(m.lessons['1-2'].best).toBe(0.5);
+  });
+  it('合格ラインでクリアになる', () => {
+    const p = normalizeProgress({});
+    expect(recordLesson(p, '1-1', 0.7, 0.8)).toBe(false);
+    expect(recordLesson(p, '1-1', 0.8, 0.8)).toBe(true);
+    expect(recordLesson(p, '1-1', 1, 0.8)).toBe(false); // すでにクリア済み
+    expect(p.lessons['1-1']).toEqual({ plays: 3, best: 1, cleared: true });
   });
 });

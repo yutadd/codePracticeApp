@@ -10,9 +10,11 @@ interface HomeProps {
   onSettings: () => void;
   onStats: () => void;
   onJam: () => void;
+  onTextbook: () => void;
+  onRuler: () => void;
 }
 
-export function Home({ onSelect, onSettings, onStats, onJam }: HomeProps) {
+export function Home({ onSelect, onSettings, onStats, onJam, onTextbook, onRuler }: HomeProps) {
   const p = useProgress();
   useMidiState();
   const fullscreen = useFullscreen();
@@ -37,6 +39,16 @@ export function Home({ onSelect, onSettings, onStats, onJam }: HomeProps) {
       <p className="muted">
         MIDI：{midi.supported ? (midi.hasInput() ? `接続中（${midi.currentDeviceName()}）` : '未接続') : '非対応（パズルのみ）'}
       </p>
+      <div className="home-entries">
+        <button className="mode-btn textbook-entry" onClick={onTextbook}>
+          <span>📘 教科書</span>
+          <span className="small muted">鍵盤を触りながら、音程・スケール・和音を基礎から学ぶ（見て答える・聞いて答える）</span>
+        </button>
+        <button className="mode-btn" onClick={onRuler}>
+          <span>📏 音程のものさし</span>
+          <span className="small muted">鍵を2つ押すと「完全5度」のように音程を読む</span>
+        </button>
+      </div>
       <button className="mode-btn jam-entry" onClick={onJam}>
         <span>🎸 フリー演奏</span>
         <span className="small muted">YouTube の曲に合わせて、登録したコードをタイルで鳴らす（MIDI不要）</span>

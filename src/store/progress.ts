@@ -1,5 +1,6 @@
 // 進捗・統計・設定の保存（localStorage。サーバーがあれば SQLite にも：server.ts）と、デバイス間マージ
 import { useSyncExternalStore } from 'react';
+import type { LessonProgress } from '../lessons/index';
 import type { JamChordSpec } from '../music/jam';
 import type { KeyDef } from '../music/theory';
 
@@ -98,6 +99,8 @@ export interface Progress {
   latency: Record<string, number>;
   /** ⑤フリー演奏の曲（ID → 曲）。進捗のリセットでは消さない */
   songs: Record<string, JamSong>;
+  /** 教科書の章ごとの進み具合（章ID → 進み具合） */
+  lessons: Record<string, LessonProgress>;
   updatedAt: number;
 }
 
@@ -117,6 +120,7 @@ function emptyProgress(): Progress {
     settingsUpdatedAt: 0,
     latency: {},
     songs: {},
+    lessons: {},
     updatedAt: 0,
   };
 }
@@ -129,6 +133,7 @@ function normalize(p: Partial<Progress> | null | undefined): Progress {
     ...p,
     settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) },
     songs: p.songs ?? {},
+    lessons: p.lessons ?? {},
   } as Progress;
 }
 
@@ -308,6 +313,12 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   out.settings = { ...newerSettings.settings, midiInputId: a.settings.midiInputId };
   out.settingsUpdatedAt = newerSettings.settingsUpdatedAt;
   out.latency = { ...b.latency, ...a.latency };
+  for (const id of new Set([...Object.keys(a.lessons), ...Object.keys(b.lessons)])) {
+    const x = a.lessons[id];
+    const y = b.lessons[id];
+    out.lessons[id] =
+      x && y ? { plays: Math.max(x.plays, y.plays), best: Math.max(x.best, y.best), cleared: x.cleared || y.cleared } : { ...(x ?? y)! };
+  }
   for (const id of new Set([...Object.keys(a.songs), ...Object.keys(b.songs)])) {
     const x = a.songs[id];
     const y = b.songs[id];
@@ -340,4 +351,18 @@ export function listSongs(p: Progress): JamSong[] {
   return Object.values(p.songs)
     .filter((s) => !s.deleted)
     .sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+// ---- 教科書 ----
+
+/** 章の小テストの結果を記録する。新しくクリアしたら true */
+export function recordLesson(p: Progress, id: string, accuracy: number, passRate: number): boolean {
+  const l = (p.lessons[id] ??= { plays: 0, best: 0, cleared: false });
+  l.plays++;
+  l.best = Math.max(l.best, accuracy);
+  if (!l.cleared && accuracy >= passRate) {
+    l.cleared = true;
+    return true;
+  }
+  return false;
 }

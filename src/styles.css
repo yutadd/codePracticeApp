@@ -961,3 +961,250 @@ button.tile-edit-name.editing .muted {
   grid-column: 1 / -1;
   margin: 0;
 }
+
+/* ⓪教科書 */
+.home-entries {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.home-entries .mode-btn {
+  margin-bottom: 0;
+}
+.textbook-entry {
+  border-color: var(--gold);
+}
+.part-card.locked {
+  opacity: 0.55;
+}
+.chapter-list {
+  display: grid;
+  gap: 6px;
+}
+.chapter-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 10px 12px;
+}
+.chapter-btn.cleared {
+  border-color: var(--ok);
+}
+.chapter-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  font-weight: 700;
+  min-width: 2.2em;
+}
+.chapter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.chapter-title {
+  font-weight: 600;
+}
+.chapter-status {
+  color: var(--ok);
+  white-space: nowrap;
+}
+.lesson-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lesson-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.lesson-tabs button {
+  padding: 8px 4px;
+}
+.lesson-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 12px 14px 14px;
+}
+.lesson-body .keyboard {
+  margin-top: 0;
+  min-height: 90px;
+}
+.page-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.page-text {
+  margin: 0;
+  line-height: 1.75;
+  max-width: 42em;
+}
+.page-text b {
+  color: var(--gold);
+}
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.demo .keyboard {
+  width: 100%;
+}
+.lesson-nav {
+  margin-top: 4px;
+}
+.lesson-nav .spacer,
+.quiz-head .spacer,
+.feedback .spacer {
+  flex: 1;
+}
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.explorer-readout {
+  min-height: 4.6em;
+  background: var(--panel-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.explorer-main {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.explorer-sub {
+  line-height: 1.6;
+}
+.explorer-tools {
+  margin-top: 0;
+}
+.explorer-shift {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.interval-table td,
+.interval-table th {
+  padding: 4px 8px;
+  text-align: left;
+}
+.interval-table .num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.interval-table tr.important td {
+  color: var(--gold);
+  font-weight: 600;
+}
+.table-details summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.quiz-head {
+  margin-top: 0;
+}
+.quiz-kind {
+  font-size: 0.8rem;
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: var(--panel-2);
+}
+.quiz-kind.hear {
+  color: var(--accent);
+}
+.quiz-kind.see {
+  color: var(--gold);
+}
+.quiz-prompt {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+.keyboard-placeholder {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.choices.n3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choice {
+  padding: 12px 6px;
+  font-size: 1.05rem;
+}
+.choice:disabled {
+  opacity: 1;
+}
+.choice.right {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #04210f;
+  font-weight: 700;
+}
+.choice.wrong {
+  background: var(--ng);
+  border-color: var(--ng);
+  color: #2a0509;
+}
+.feedback {
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.feedback p {
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+.ok-box {
+  background: #12301f;
+  border: 1px solid var(--ok);
+}
+.ng-box {
+  background: #3a1a1e;
+  border: 1px solid var(--ng);
+}
+.quiz-result {
+  align-items: center;
+  text-align: center;
+}
+.result-big {
+  font-size: 3rem;
+  font-weight: 800;
+}
+.quiz-result .row {
+  justify-content: center;
+}
+@media (max-width: 420px) {
+  .choices.n3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.interval-table th,
+.interval-table .nowrap,
+.interval-table .num {
+  white-space: nowrap;
+}
+.interval-table td.small {
+  font-size: 0.78rem;
+}
